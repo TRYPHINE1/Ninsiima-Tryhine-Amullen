@@ -1,8 +1,6 @@
 (function(){
 var d=document,r=d.documentElement;function $(s){return d.querySelector(s)}
-try{var t=localStorage.getItem('theme');if(t)r.dataset.theme=t}catch(e){}
-var th=$('#theme');if(th)th.addEventListener('click',function(){var n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}});
-var mb=$('.menu'),lk=$('#nav-links');if(mb)mb.addEventListener('click',function(){var o=lk.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+r.dataset.theme='dark';
 var bar=$('#bar');addEventListener('scroll',function(){var h=r.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
 var hero=$('.hero');if(hero)hero.addEventListener('pointermove',function(e){var b=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-b.left)+'px');hero.style.setProperty('--my',(e.clientY-b.top)+'px')});
 var fs=d.querySelectorAll('.f');fs.forEach(function(b){b.addEventListener('click',function(){fs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');d.querySelectorAll('.project').forEach(function(p){p.hidden=!(b.dataset.f==='all'||p.dataset.cat===b.dataset.f)})})});
@@ -61,4 +59,13 @@ c.querySelector('.tnext').addEventListener('click',function(){go(i+1,true)});
 c.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i-1,true);if(e.key==='ArrowRight')go(i+1,true)});
 c.addEventListener('mouseenter',function(){clearInterval(timer)});c.addEventListener('mouseleave',restart);c.addEventListener('focusin',function(){clearInterval(timer)});
 go(0);restart();
+})();
+
+(function(){
+var mb=document.querySelector('.menu'),lk=document.getElementById('nav-links');if(!mb||!lk)return;
+function set(o){lk.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')}
+mb.addEventListener('click',function(e){e.stopPropagation();set(!lk.classList.contains('open'))});
+lk.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('click',function(e){if(!lk.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lk.classList.contains('open')){set(false);mb.focus()}});
 })();

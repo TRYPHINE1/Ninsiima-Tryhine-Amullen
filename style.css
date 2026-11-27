@@ -233,3 +233,169 @@ nav .links a[aria-current]{background:var(--soft);color:var(--accent);box-shadow
 .about-home .btns .b2{border:1.5px solid var(--line);color:var(--ink)}
 .about-home .btns .b2:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:860px){.about-home{gap:30px}.about-home .photo{width:min(100%,320px)}}
+
+
+/* ===== Portfolio-wide dark navy theme and responsive navigation ===== */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --maroon: #7A1B2D;
+  --deep: #240A12;
+  --soft: #3A1A21;
+  --ink: #F4E9EB;
+  --muted: #BFA9AD;
+  --bg: #150D0F;
+  --line: #493038;
+  --card: #211419;
+  --navbg: rgba(21, 13, 15, .94);
+  --accent: #E8909F;
+  --chip: #F0CFD4;
+}
+html, body { background: var(--bg); color: var(--ink); }
+body { color-scheme: dark; }
+nav { background: var(--navbg); border-color: var(--line); }
+.logo { color: var(--ink); }
+.logo span { color: var(--accent); }
+.links a { color: var(--muted); }
+.links a:hover, .links a[aria-current] { color: var(--accent); }
+.hero, .page-head, footer { background: var(--deep); }
+.hero p, .page-head p { color: #E9D3D7; }
+.hero .tag { color: #F2B8C2; }
+.hero:before { background: radial-gradient(480px circle at var(--mx,72%) var(--my,28%), #a3314b55, transparent 65%); }
+.card, .pcard, .tslide, #lb, .alt, .tool-tile, .logo-tile {
+  background-color: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.card p, .pcard p, .sub, .project p, .item .meta { color: var(--muted); }
+.chips span { background: var(--soft); color: #F0CFD4; }
+.btn.solid, .f.on, .submit, .copy:hover { background: #7A1B2D; border-color: #7A1B2D; color: #fff; }
+.cta { background: #4A0E1A; color: #fff; }
+.cta p { color: #E9D3D7; }
+.cta .btn { background: #fff; color: #4A0E1A; }
+.f, input, select, textarea { background: var(--card); color: var(--ink); border-color: var(--line); }
+.copy { border-color: var(--accent); color: var(--accent); }
+summary, .lnk, .contact-list b { color: var(--accent); }
+ul.dots li:before, .tl .item:before { background: var(--accent); }
+.bar { background: #E8909F; }
+.side-social a:hover, .f-social a:hover { background: #7A1B2D; border-color: #F2B8C2; }
+.tbtn { border-color: var(--accent); color: var(--accent); }
+.tbtn:hover { background: #7A1B2D; color: #fff; }
+.tdots button.on { background: var(--accent); }
+section:not(.cta) h2:after { background: linear-gradient(90deg, #7A1B2D, #E8909F); }
+.card:hover { box-shadow: 0 16px 32px #0008; }
+input:focus, select:focus, textarea:focus { outline-color: #E8909F; border-color: #E8909F; box-shadow: 0 0 0 4px #7a1b2d33; }
+.logo-tile, .tool-tile { background: transparent; }
+.tools-grid .tool-tile { background: #2A171D; border: 1px solid #57303A; box-shadow: 0 6px 18px #0004; }
+.tools-grid .tool-tile:hover { border-color: #E8909F; box-shadow: 0 0 0 3px #7a1b2d33, 0 0 28px #a3314b44; }
+.tools-grid .tool-tile.noimg { color: var(--ink); }
+.f-links a { color: #E9D3D7; }
+
+/* Desktop: full navigation, no hamburger. */
+@media (min-width: 861px) {
+  nav { position: sticky; flex-wrap: nowrap; }
+  nav .menu { display: none !important; }
+  nav .links {
+    display: flex !important;
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+  }
+  nav .links a { margin: 0 0 0 20px; padding: 5px 0; }
+}
+
+/* Mobile/tablet: hamburger controls a dropdown on every page. */
+@media (max-width: 860px) {
+  nav { position: sticky; flex-wrap: nowrap; }
+  nav .menu {
+    display: grid !important;
+    flex: 0 0 46px;
+    margin-left: auto;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+  }
+  nav .links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 6%;
+    left: auto;
+    width: min(280px, 88vw);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px #0009;
+  }
+  nav .links.open { display: flex; }
+  nav .links a { margin: 0; padding: 12px 14px; color: var(--ink); }
+}
+
+/* Homepage About section: text on both sides of a centered portrait */
+#about-me .about-home{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(220px,300px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,4vw,54px);
+  max-width:1180px;
+}
+#about-me .about-home .photo{
+  grid-column:2;
+  grid-row:1;
+  justify-self:center;
+  width:100%;
+  max-width:300px;
+  margin:0;
+}
+#about-me .about-left{grid-column:1;grid-row:1}
+#about-me .about-right{grid-column:3;grid-row:1}
+#about-me .about-copy p{max-width:42ch}
+#about-me .about-copy .sub{margin-bottom:18px}
+#about-me .about-copy .btns{gap:10px;flex-wrap:wrap}
+#about-me .about-copy .btn{font-size:14px;padding:11px 16px}
+@media(max-width:860px){
+  #about-me .about-home{grid-template-columns:1fr;gap:24px;text-align:center}
+  #about-me .about-left,#about-me .about-home .photo,#about-me .about-right{grid-column:1;grid-row:auto}
+  #about-me .about-home .photo{width:min(100%,280px)}
+  #about-me .about-copy p{margin-left:auto;margin-right:auto}
+  #about-me .about-copy .btns{justify-content:center}
+}
+
+/* Portfolio motion polish: subtle, consistent animations across every page */
+@keyframes pageFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+@keyframes heroRise { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes softFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes accentGlow { 0%,100% { box-shadow:0 0 0 0 #7A1B2D00; } 50% { box-shadow:0 0 0 7px #7A1B2D20; } }
+@keyframes underlineIn { from { width:0; } to { width:100%; } }
+body { animation:pageFadeIn .55s ease-out both; }
+.hero h1, .hero .eyebrow, .hero p, .hero .btns, .hero .hero-actions { animation:heroRise .75s cubic-bezier(.2,.7,.2,1) both; }
+.hero p { animation-delay:.12s; }
+.hero .btns, .hero .hero-actions { animation-delay:.22s; }
+nav .links a { position:relative; transition:color .22s ease, transform .22s ease; }
+nav .links a::after { content:""; position:absolute; left:0; bottom:-5px; height:2px; width:0; background:var(--accent); transition:width .25s ease; }
+nav .links a:hover { transform:translateY(-2px); }
+nav .links a:hover::after, nav .links a.active::after { width:100%; }
+.btn, button, .f, .copy, .tbtn { transition:transform .22s ease, box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
+.btn:hover, button:hover, .f:hover, .copy:hover, .tbtn:hover { transform:translateY(-2px); }
+.card, .project, .pcard, .tool-tile, .logo-tile, .shot, .item { transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.card:hover, .project:hover, .pcard:hover, .shot:hover { transform:translateY(-5px); }
+.project img, .shot img, .pcard img { transition:transform .45s ease; }
+.project:hover img, .shot:hover img, .pcard:hover img { transform:scale(1.035); }
+#about-me .photo, .about-home .photo { animation:softFloat 6s ease-in-out infinite; }
+.hero .btn:first-of-type { animation:accentGlow 4s ease-in-out infinite; }
+/* Keep scroll-reveal elements visible if motion is disabled or JS is unavailable. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
