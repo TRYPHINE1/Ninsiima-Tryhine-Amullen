@@ -209,3 +209,27 @@ footer p{margin:0 auto;max-width:none;text-align:center;width:100%}
 .tdots button{width:11px;height:11px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .25s,transform .25s}
 .tdots button.on{background:var(--maroon);transform:scale(1.3)}
 @media(max-width:700px){.tcar{padding:0}.tbtn{top:auto;bottom:-6px;position:static;display:inline-grid;margin:0 8px}.tdots{margin:14px 0}.tslide{padding:34px 20px 24px}.tslide blockquote{font-size:17px}}
+
+/* ---- Dark mode only + hamburger menu on every screen size ---- */
+html{color-scheme:dark}
+nav{position:sticky;flex-wrap:nowrap}
+.menu{display:grid!important;align-content:center;justify-items:center;gap:5px;width:46px;height:46px;padding:0;border-radius:12px;background:var(--card)}
+.menu span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu[aria-expanded=true] span:nth-child(2){opacity:0}
+.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.menu:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav .links{display:none;position:absolute;top:calc(100% + 8px);right:8%;left:auto;width:min(260px,88vw);order:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px #000000b3}
+nav .links.open{display:flex;animation:drop .25s ease both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+nav .links a{margin:0;padding:12px 14px;border-radius:9px;border-bottom:0;font-size:15px;color:var(--ink)}
+nav .links a:hover{background:var(--soft);color:var(--accent)}
+nav .links a[aria-current]{background:var(--soft);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+@media(max-width:860px){nav .links{right:6%}}
+
+/* Homepage About me */
+.about-home{align-items:center;gap:56px}
+.about-home .photo{width:min(100%,380px)}
+.about-home .btns .b2{border:1.5px solid var(--line);color:var(--ink)}
+.about-home .btns .b2:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:860px){.about-home{gap:30px}.about-home .photo{width:min(100%,320px)}}
